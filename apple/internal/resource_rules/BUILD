@@ -7,6 +7,8 @@ load("@bazel_skylib//:bzl_library.bzl", "bzl_library")
 
 licenses(["notice"])
 
+exports_files(["Info.plist"])
+
 bzl_library(
     name = "apple_bundle_import",
     srcs = ["apple_bundle_import.bzl"],
