@@ -144,53 +144,63 @@ of the attributes inherited by all test rules, please check the
 """,
 )
 
-def _ios_unit_test_suite_impl(name, visibility, runners, **kwargs):
+def ios_unit_test_suite(name, generate_tests_func = None, runners = None, visibility = None, **kwargs):
+    """Generates a [test_suite] containing an [ios_unit_test] for each of the given `runners` or \
+results of `generate_tests_func`.
+
+    `ios_unit_test_suite` takes the same parameters as [ios_unit_test], except `runner` is
+    replaced by `generate_tests_func` and `runners`.
+
+    [test_suite]: https://docs.bazel.build/versions/master/be/general.html#test_suite
+    [ios_unit_test]: #ios_unit_test
+
+    Args:
+        name: The name of the test suite to create.
+        generate_tests_func: A function that is passed the attributes for a test rule and returns a
+            list of attribute dictionaries to use to create N test targets. Mutually exclusive with
+            `runners`.
+        runners: A `list` of runner targets. Mutually exclusive with `generate_tests_func`.
+        visibility: Visibility to apply to the generated targets.
+        **kwargs: passed to the [ios_unit_test]
+    """
     apple_test_assembler.assemble(
         name = name,
         bundle_rule = _ios_internal_unit_test_bundle,
+        generate_tests_func = generate_tests_func,
         test_rule = _ios_unit_test,
         runners = runners,
         visibility = visibility,
         **kwargs
     )
 
-ios_unit_test_suite = macro_factory.create_apple_test_suite_macro(
-    implementation = _ios_unit_test_suite_impl,
-    inherit_attrs = _ios_unit_test,
-    platform_attrs = "ios",
-    doc = """
-Generates a [test_suite] containing an [ios_unit_test] for each of the given `runners`.
+def ios_ui_test_suite(name, generate_tests_func = None, runners = None, visibility = None, **kwargs):
+    """Generates a [test_suite] containing an [ios_ui_test] for each of the given `runners` or \
+results of `generate_tests_func`.
 
-`ios_unit_test_suite` takes the same parameters as [ios_unit_test], except `runner` is replaced by `runners`.
+    `ios_ui_test_suite` takes the same parameters as [ios_ui_test], except `runner` is replaced by
+    `generate_tests_func` and `runners`.
 
-[test_suite]: https://docs.bazel.build/versions/master/be/general.html#test_suite
-[ios_unit_test]: #ios_unit_test
-""",
-)
+    [test_suite]: https://docs.bazel.build/versions/master/be/general.html#test_suite
+    [ios_ui_test]: #ios_ui_test
 
-def _ios_ui_test_suite_impl(name, visibility, runners, **kwargs):
+    Args:
+        name: The name of the test suite to create.
+        generate_tests_func: A function that is passed the attributes for a test rule and returns a
+            list of attribute dictionaries to use to create N test targets. Mutually exclusive with
+            `runners`.
+        runners: A `list` of runner targets. Mutually exclusive with `generate_tests_func`.
+        visibility: Visibility to apply to the generated targets.
+        **kwargs: passed to the [ios_ui_test]
+    """
     apple_test_assembler.assemble(
         name = name,
         bundle_rule = _ios_internal_ui_test_bundle,
+        generate_tests_func = generate_tests_func,
         test_rule = _ios_ui_test,
         runners = runners,
         visibility = visibility,
         **kwargs
     )
-
-ios_ui_test_suite = macro_factory.create_apple_test_suite_macro(
-    implementation = _ios_ui_test_suite_impl,
-    inherit_attrs = _ios_ui_test,
-    platform_attrs = "ios",
-    doc = """
-Generates a [test_suite] containing an [ios_ui_test] for each of the given `runners`.
-
-`ios_ui_test_suite` takes the same parameters as [ios_ui_test], except `runner` is replaced by `runners`.
-
-[test_suite]: https://docs.bazel.build/versions/master/be/general.html#test_suite
-[ios_ui_test]: #ios_ui_test
-""",
-)
 
 ios_build_test = apple_build_test_rule(
     doc = """\
