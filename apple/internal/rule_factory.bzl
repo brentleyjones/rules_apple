@@ -80,13 +80,6 @@ AppleTestRunnerInfo provider.
         aspects = [coverage_files_aspect],
         providers = [AppleBundleInfo],
     ),
-    "_lcov_merger": attr.label(
-        default = configuration_field(
-            fragment = "coverage",
-            name = "output_generator",
-        ),
-        cfg = config.exec(exec_group = "test"),
-    ),
     "test_filter": attr.string(
         doc = """
 Test filter string that will be passed into the test runner to select which tests will run.
