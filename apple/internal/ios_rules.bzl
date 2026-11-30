@@ -2831,6 +2831,9 @@ def _ios_kernel_extension_impl(ctx):
 
 ios_application = rule_factory.create_apple_rule(
     doc = "Builds and bundles an iOS Application.",
+    extra_exec_groups = {
+        "cpp_link": exec_group(exec_compatible_with = ["@platforms//os:macos"]),
+    },
     implementation = _ios_application_impl,
     is_executable = True,
     predeclared_outputs = {"archive": "%{name}.ipa"},
