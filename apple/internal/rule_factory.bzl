@@ -105,6 +105,7 @@ def _create_apple_rule(
         *,
         cfg = transition_support.apple_rule_transition,
         doc,
+        extra_exec_groups = {},
         implementation,
         is_executable = False,
         predeclared_outputs = {},
@@ -117,6 +118,7 @@ def _create_apple_rule(
             be the Starlark Apple rule transition `transition_support.apple_rule_transition` by
             default.
         doc: The documentation string for the rule itself.
+        extra_exec_groups: Execution groups to add to the shared Apple execution groups.
         implementation: The method to handle the implementation of the given rule. Optional. True
             by default.
         toolchains: List. A list of toolchains that this rule requires. Optional. If not set, adds
@@ -140,7 +142,7 @@ def _create_apple_rule(
             "@platforms//os:macos",
         ],
         executable = is_executable,
-        exec_groups = apple_toolchain_utils.use_apple_exec_group_toolchain(),
+        exec_groups = dicts.add(apple_toolchain_utils.use_apple_exec_group_toolchain(), extra_exec_groups),
         fragments = ["apple", "cpp", "objc"],
         toolchains = toolchains,
         **extra_args
